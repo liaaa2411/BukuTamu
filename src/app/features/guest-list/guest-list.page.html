@@ -1,0 +1,102 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="custom-header">
+    <ion-buttons slot="start">
+      <div class="header-icon-box">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </div>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <b>Panel Admin</b>
+        <p>Data Kunjungan Tamu</p>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="light-green-bg">
+  <div class="list-container">
+    <ng-container *ngIf="(guests$ | async) as guests; else loading">
+      
+      <!-- Stats Card -->
+      <div class="stats-card">
+        <div class="stat-col">
+          <div class="stat-val">{{ guests.length }}</div>
+          <div class="stat-lbl">JUMLAH TAMU</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-col">
+          <div class="stat-val">{{ guests.length === 0 ? 'Kosong' : 'Ada' }}</div>
+          <div class="stat-lbl">STATUS</div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="guests.length === 0">
+        <div class="icon-circle">
+          <ion-icon name="book-outline"></ion-icon>
+        </div>
+        <h3>Belum Ada Tamu</h3>
+        <p>Data tamu yang melakukan check-in akan<br>muncul di sini.</p>
+      </div>
+
+      <!-- Guest List -->
+      <ion-card *ngFor="let guest of guests" class="guest-card">
+        <ion-card-content>
+          <div class="card-header">
+            <div class="avatar">
+              {{ getInitials(guest.name) }}
+            </div>
+            <div class="info">
+              <h3>{{ guest.name }}</h3>
+              <p class="timestamp">{{ guest.timestamp | date:'dd MMM yyyy, HH:mm' }}</p>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="detail-item">
+              <ion-icon name="business-outline"></ion-icon>
+              <span>{{ guest.institution }}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="information-circle-outline"></ion-icon>
+              <span>{{ guest.purpose }}</span>
+            </div>
+            <div class="detail-item" *ngIf="guest.whatsapp && guest.whatsapp !== '-'">
+              <ion-icon name="logo-whatsapp"></ion-icon>
+              <span>{{ guest.whatsapp }}</span>
+            </div>
+          </div>
+
+          <div class="card-footer" *ngIf="guest.signatureImage">
+            <div class="signature-preview">
+              <p>Tanda Tangan:</p>
+              <img [src]="guest.signatureImage" alt="Signature" />
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+    </ng-container>
+
+    <ng-template #loading>
+      <div class="ion-text-center ion-padding">
+        <ion-spinner name="crescent" color="success"></ion-spinner>
+      </div>
+    </ng-template>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border custom-footer">
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="check-in" routerLink="/check-in">
+      <ion-icon name="pencil-outline"></ion-icon>
+      <ion-label>Check In</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="guest-list" selected>
+      <ion-icon name="people"></ion-icon>
+      <ion-label>Daftar Tamu</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

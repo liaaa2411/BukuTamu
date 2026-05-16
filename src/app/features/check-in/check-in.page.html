@@ -1,0 +1,121 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="custom-header">
+    <ion-buttons slot="start">
+      <div class="header-icon-box">
+        <ion-icon name="people-outline"></ion-icon>
+      </div>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <b>E-GuestBook</b>
+        <p>Selamat datang! Mohon isi data Anda</p>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="light-green-bg">
+  <div class="decorative-line"></div>
+
+  <div class="form-container">
+    <form [formGroup]="checkInForm" (ngSubmit)="submit()">
+
+      <!-- Nama Tamu -->
+      <div class="field-group">
+        <div class="field-label">
+          <ion-icon name="person-outline"></ion-icon>
+          <span>Nama Tamu</span>
+          <span class="required-star">*</span>
+        </div>
+        <ion-input formControlName="name" class="custom-input" placeholder="Contoh: Budi Santoso" mode="md"></ion-input>
+        <div class="error-msg" *ngIf="checkInForm.get('name')?.touched && checkInForm.get('name')?.invalid">
+          Nama tamu wajib diisi.
+        </div>
+      </div>
+
+      <!-- Asal Instansi -->
+      <div class="field-group">
+        <div class="field-label">
+          <ion-icon name="business-outline"></ion-icon>
+          <span>Asal Instansi</span>
+        </div>
+        <ion-input formControlName="institution" class="custom-input" placeholder="Contoh: Universitas Brawijaya"
+          mode="md"></ion-input>
+      </div>
+
+      <!-- Tujuan Kunjungan -->
+      <div class="field-group">
+        <div class="field-label">
+          <ion-icon name="document-text-outline"></ion-icon>
+          <span>Tujuan Kunjungan</span>
+        </div>
+        <ion-textarea formControlName="purpose" class="custom-input custom-textarea" [autoGrow]="true" rows="3"
+          placeholder="Jelaskan keperluan kunjungan Anda..." mode="md"></ion-textarea>
+      </div>
+
+      <!-- Nomor WhatsApp -->
+      <div class="field-group">
+        <div class="field-label">
+          <ion-icon name="logo-whatsapp"></ion-icon>
+          <span>Nomor WhatsApp</span>
+        </div>
+        <ion-input type="tel" formControlName="whatsapp" class="custom-input" placeholder="Contoh: 08123456789"
+          mode="md"></ion-input>
+      </div>
+
+      <!-- Tanda Tangan -->
+      <div class="field-group signature-group">
+        <div class="field-label">
+          <ion-icon name="create-outline"></ion-icon>
+          <span>Tanda Tangan Digital</span>
+          <span class="required-star">*</span>
+        </div>
+
+        <div class="signature-wrapper">
+          <div class="signature-pad-container">
+            <canvas #signatureCanvas></canvas>
+            <div class="placeholder-instruction" *ngIf="isCanvasEmpty">
+              <ion-icon name="pencil-outline"></ion-icon>
+              <span>Tanda tangan di sini</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="clear-btn-wrapper">
+          <ion-button fill="clear" class="clear-btn" (click)="clearSignature()" [disabled]="isCanvasEmpty">
+            <ion-icon name="refresh-outline" slot="start"></ion-icon>
+            Hapus Tanda Tangan
+          </ion-button>
+        </div>
+
+        <div class="error-msg validation-icon"
+          *ngIf="checkInForm.get('signature')?.touched && checkInForm.get('signature')?.invalid">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          Tanda tangan wajib diisi
+        </div>
+      </div>
+
+      <div class="submit-btn-container">
+        <ion-button expand="block" type="submit" class="submit-btn">
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Simpan Data Kunjungan
+        </ion-button>
+      </div>
+
+    </form>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border custom-footer">
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="check-in" selected>
+      <ion-icon name="pencil"></ion-icon>
+      <ion-label>Check In</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="guest-list" routerLink="/guest-list">
+      <ion-icon name="people-outline"></ion-icon>
+      <ion-label>Daftar Tamu</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>
